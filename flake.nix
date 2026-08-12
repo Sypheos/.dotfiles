@@ -89,26 +89,37 @@
         modules = [ ./hosts/arch-kde.nix ];
       };
 
-      apps = lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (system:
-        let
-          sys = forSystem system;
-        in {
-          switch-personal = {
-            type = "app";
-            program = lib.getExe' sys.switchPersonal "dotfiles-switch-personal";
-          };
-          switch-work = {
-            type = "app";
-            program = lib.getExe' sys.switchWork "dotfiles-switch-work";
-          };
-          switch-arch = {
-            type = "app";
-            program = lib.getExe' sys.switchArch "dotfiles-switch-arch";
-          };
-          bootstrap = {
-            type = "app";
-            program = lib.getExe' sys.bootstrap "dotfiles-bootstrap";
-          };
-        });
+      apps."aarch64-darwin" = let
+        sys = forSystem "aarch64-darwin";
+      in {
+        switch-personal = {
+          type = "app";
+          program = lib.getExe sys.switchPersonal;
+          meta.description = "Rebuild the personal macOS profile with nix-darwin";
+        };
+        switch-work = {
+          type = "app";
+          program = lib.getExe sys.switchWork;
+          meta.description = "Rebuild the work macOS profile with nix-darwin";
+        };
+      };
+
+      apps."x86_64-linux" = let
+        sys = forSystem "x86_64-linux";
+      in {
+        switch-arch = {
+          type = "app";
+          program = lib.getExe sys.switchArch;
+          meta.description = "Rebuild the Arch Linux home profile with Home Manager";
+        };
+        bootstrap = {
+          type = "app";
+          program = lib.getExe sys.bootstrap;
+          meta.description = "Install Linux input permissions for Kanata";
+        };
+      };
+
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
+      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixpkgs-fmt;
     };
 }

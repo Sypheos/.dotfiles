@@ -1,10 +1,10 @@
-{ pkgs, self, home-manager, ... }:
+{ pkgs, lib, self, home-manager, ... }:
 {
   imports = [ home-manager.darwinModules.home-manager ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.hostPlatform = "aarch64-darwin";
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (pkgs.lib.getName pkg) [
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.elem (lib.getName pkg) [
     "obsidian"
     "goland"
     "linear"
@@ -60,12 +60,7 @@
 
   programs.zsh = {
     enable = true;
-    enableCompletion = true;
-    enableFzfCompletion = false;
-    enableFzfGit = false;
-    enableFzfHistory = false;
-    enableAutosuggestions = true;
-    enableSyntaxHighlighting = true;
+    enableCompletion = false;
     histSize = 10000;
     histFile = "$HOME/.zsh_history";
   };
