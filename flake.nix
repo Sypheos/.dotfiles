@@ -11,6 +11,8 @@
 
   outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }:
     let
+      inherit (nixpkgs) lib;
+
       forSystem = system: let
         pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
       in {
@@ -87,16 +89,26 @@
         modules = [ ./hosts/arch-kde.nix ];
       };
 
-      apps = builtins.mapAttrs
-        (system: _: let apps = forSystem system; in {
-          switch-personal = { type = "app"; program = "${apps.switchPersonal}/bin/dotfiles-switch-personal"; };
-          switch-work = { type = "app"; program = "${apps.switchWork}/bin/dotfiles-switch-work"; };
-          switch-arch = { type = "app"; program = "${apps.switchArch}/bin/dotfiles-switch-arch"; };
-          bootstrap = { type = "app"; program = "${apps.bootstrap}/bin/dotfiles-bootstrap"; };
-        })
-        {
-          aarch64-darwin = null;
-          x86_64-linux = null;
-        };
+      apps = lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ] (system:
+        let
+          sys = forSystem system;
+        in {
+          switch-personal = {
+            type = "app";
+            program = lib.getExe' sys.switchPersonal "dotfiles-switch-personal";
+          };
+          switch-work = {
+            type = "app";
+            program = lib.getExe' sys.switchWork "dotfiles-switch-work";
+          };
+          switch-arch = {
+            type = "app";
+            program = lib.getExe' sys.switchArch "dotfiles-switch-arch";
+          };
+          bootstrap = {
+            type = "app";
+            program = lib.getExe' sys.bootstrap "dotfiles-bootstrap";
+          };
+        });
     };
 }
