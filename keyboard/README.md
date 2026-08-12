@@ -1,0 +1,98 @@
+# Unified keyboard layout
+
+This directory is the source of truth for the macOS and KDE keyboard setup.
+
+## Physical layout
+
+The bottom row is normalized to (by physical position):
+
+```text
+Ctrl | Super | Alt | Space | Alt | Super | Ctrl
+```
+
+On Apple keyboards, Karabiner swaps the physical Option and Command keys to
+achieve this layout. Caps Lock is Escape when tapped and Hyper
+(`Ctrl+Super+Alt+Shift`) when held.
+
+## Shortcut layers
+
+- `Super`: operating system, application switching, launcher, and workspaces
+- `Alt`: focused window management
+- `Ctrl`: commands in the focused application
+- `Hyper`: personal/global commands
+
+The macOS compatibility layer translates common `Ctrl` application commands to
+`Cmd` only for GUI applications. Terminals are excluded so `Ctrl+C`, `Ctrl+Z`,
+`Ctrl+R`, and other shell control sequences remain native. In terminals,
+copy/paste is `Ctrl+Shift+C` and `Ctrl+Shift+V`.
+
+## Core bindings
+
+| Action | Binding |
+| --- | --- |
+| Application switcher | `Super+Tab` |
+| Launcher | `Super+Space` |
+| Workspace 1-9 | `Super+1` through `Super+9` |
+| Previous/next workspace | `Super+H` / `Super+L` |
+| Focus window | `Alt+H/J/K/L` |
+| Move window | `Alt+Shift+H/J/K/L` |
+| Resize mode | `Alt+R`, then `H/J/K/L` |
+| Fullscreen | `Alt+F` |
+| Close window | `Alt+Q` |
+| Copy/paste/cut | `Ctrl+C/V/X` |
+| Undo/redo | `Ctrl+Z` / `Ctrl+Shift+Z` |
+| Next/previous tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
+| Terminal dropdown | `Hyper+Enter` |
+
+## Installation
+
+The primary installation path is the repository flake. Select the profile
+explicitly:
+
+```sh
+nix run ~/.dotfiles#switch-personal
+nix run ~/.dotfiles#switch-work
+nix run ~/.dotfiles#switch-arch
+```
+
+Run the work switch as root:
+
+```sh
+sudo nix run ~/.dotfiles#switch-work
+```
+
+The work profile stores only `pass://` references in its generated dotenv file.
+During activation, nix-darwin runs its generated `brew bundle` command as `sly`
+through `pass-cli run --env-file`. The resolved token exists only in Homebrew's
+process environment, and all Upfluence formulae, including custom Thrift, remain
+managed by the private tap. The root work wrapper also repairs Proton Pass CLI
+session ownership if an earlier privileged invocation created root-owned files.
+
+On macOS, this runs nix-darwin. Log out/in once so input device and window
+manager permissions can be granted:
+
+```sh
+nix run ~/.dotfiles#switch-personal
+```
+
+On Arch Linux, bootstrap input permissions once, then apply Home Manager:
+
+```sh
+nix run ~/.dotfiles#bootstrap
+nix run ~/.dotfiles#switch-arch
+```
+
+Kanata must have permission to read the keyboard device. If the service cannot
+open `/dev/input`, install the package's supplied udev rule or add the user to
+the group that owns the input device, then restart the user service.
+
+Home Manager backs up neither existing files nor KDE global shortcuts. Resolve
+existing file conflicts before activation, and import `kde-shortcuts.md` through
+System Settings because Plasma owns the authoritative shortcut database.
+
+The scripts in `keyboard/install/` remain compatibility helpers for machines
+not using this flake. They are not used by the Nix deployment.
+
+Zsh and Kitty are also managed by Home Manager. Put personal credentials or
+machine-specific overrides in `~/.zshenv.local`, `~/.zshrc.local`, or
+`~/.zprofile.local`; these files are intentionally not tracked.

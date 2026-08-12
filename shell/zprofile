@@ -1,0 +1,17 @@
+if [[ "$OSTYPE" == darwin* ]]; then
+  if command -v brew >/dev/null 2>&1; then
+    eval "$(brew shellenv)"
+  fi
+
+  if command -v rbenv >/dev/null 2>&1; then
+    eval "$(rbenv init - --no-rehash zsh)"
+  fi
+
+  source "$HOME/.orbstack/shell/init.zsh" 2>/dev/null || :
+fi
+
+if [[ -d "$HOME/.local/bin" ]]; then
+  path+=("$HOME/.local/bin")
+fi
+
+[[ -r "$HOME/.zprofile.local" ]] && source "$HOME/.zprofile.local"

@@ -1,0 +1,66 @@
+# Dotfiles Contribution Guide
+
+This repository is the source of truth for portable workstation configuration.
+
+## Structure
+
+- `flake.nix` exposes platform-specific deployments and commands.
+- `hosts/` contains explicit personal, work, and platform machine profiles.
+- `modules/` contains reusable Home Manager and nix-darwin modules.
+- `modules/work/` contains opt-in employer-specific tooling and private taps.
+- `keyboard/` contains the human-readable shortcut contract and native config
+  files consumed by those modules.
+- `shell/` contains portable Zsh startup files and safe credential examples.
+- `terminal/` contains terminal emulator configuration.
+
+## Invariants
+
+- Normalize the physical bottom row to `Ctrl | Super | Alt` on both platforms.
+- Caps Lock is Escape when tapped and Hyper when held.
+- Super is reserved for system, application switching, and workspaces.
+- Alt is reserved for window management.
+- Ctrl is reserved for the focused application.
+- Terminal control sequences must remain native. Do not translate Ctrl chords
+  in Kitty, Terminal, iTerm2, WezTerm, SSH sessions, or TTYs.
+- Shared bindings must have equivalent macOS and KDE behavior; platform-specific
+  differences belong in platform modules, not in the shared contract.
+- Never import `modules/work/` into a personal host profile.
+
+## Change Rules
+
+- Prefer declarative Nix modules over imperative install scripts.
+- Keep scripts only for operations requiring root privileges or external GUI
+  permissions, and make them idempotent.
+- Never overwrite user configuration without making a timestamped backup.
+- Do not commit generated state, secrets, machine-specific tokens, or hardware
+  paths that are not stable across machines.
+- Keep credentials in local files such as `~/.zshenv.local`, which are sourced
+  by the managed shell but never tracked.
+- Work-profile wrappers rely on the caller to invoke Proton Pass before
+  privileged activation only when the command requires it. For Homebrew, keep
+  `pass://` references in a generated dotenv file and resolve them around
+  `brew bundle` with `pass-cli run --env-file`; never put resolved credentials
+  in Nix expressions or `builtins.getEnv`.
+- Update `keyboard/README.md` whenever a shortcut or installation step changes.
+- Use ASCII unless a file already requires other characters.
+
+## Validation
+
+Run from this directory:
+
+```sh
+jq empty keyboard/macos/karabiner.json
+bash -n keyboard/install/*.sh
+nix flake check --all-systems
+```
+
+Build without activating:
+
+```sh
+nix build .#darwinConfigurations.macos-personal.system
+nix build .#darwinConfigurations.macos-work.system
+nix build .#homeConfigurations."sly@arch-kde".activationPackage
+```
+
+Never run an activation command as validation. Review the diff first and test
+keyboard changes interactively on each target platform.
