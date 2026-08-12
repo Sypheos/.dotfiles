@@ -1,8 +1,9 @@
 { ... }:
 {
   imports = [
-    ../modules/common/home.nix
-    ../modules/keyboard/linux.nix
+    ../modules/home.nix
+    ../modules/linux/apps.nix
+    ../modules/linux/keyboard.nix
   ];
 
   home.username = "sly";

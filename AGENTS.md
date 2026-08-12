@@ -6,7 +6,10 @@ This repository is the source of truth for portable workstation configuration.
 
 - `flake.nix` exposes platform-specific deployments and commands.
 - `hosts/` contains explicit personal, work, and platform machine profiles.
-- `modules/` contains reusable Home Manager and nix-darwin modules.
+- `modules/` contains reusable Home Manager and nix-darwin modules. Shared
+  Home Manager modules live at its root (`home.nix`, `shell.nix`, `packages/`).
+- `modules/macos/` contains macOS-specific nix-darwin and Home Manager modules.
+- `modules/linux/` contains Linux-specific Home Manager modules.
 - `modules/work/` contains opt-in employer-specific tooling and private taps.
 - `keyboard/` contains the human-readable shortcut contract and native config
   files consumed by those modules.

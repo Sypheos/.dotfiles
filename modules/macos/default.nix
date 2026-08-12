@@ -1,6 +1,6 @@
 { pkgs, lib, self, home-manager, ... }:
 {
-  imports = [ home-manager.darwinModules.home-manager ];
+  imports = [ home-manager.darwinModules.home-manager ./apps.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -8,7 +8,6 @@
     "obsidian"
     "goland"
     "linear"
-    "discord"
     "spotify"
   ];
 
@@ -16,40 +15,6 @@
   users.users.sly.home = "/Users/sly";
   system.configurationRevision = self.rev or self.dirtyRev or null;
   system.stateVersion = 6;
-
-  environment.systemPackages = with pkgs; [
-    vim
-    curl
-    git
-    ripgrep
-    jq
-    tmux
-    kubectl
-    k9s
-    docker
-    postgresql
-    zed-editor
-    jetbrains.goland
-    linear
-    github-cli
-    awscli2
-    discord
-    spotify
-    obsidian
-    proton-pass
-    proton-vpn
-    proton-pass-cli
-    go
-    golangci-lint
-    python3
-    atkinson-hyperlegible
-  ];
-
-  fonts.packages = with pkgs; [
-    nerd-fonts.fira-code
-    nerd-fonts.fira-mono
-    atkinson-hyperlegible-next
-  ];
 
   programs.zsh = {
     enable = true;
@@ -82,6 +47,7 @@
       "zen"
       "slack"
       "orbstack"
+      "discord"
     ];
   };
 }

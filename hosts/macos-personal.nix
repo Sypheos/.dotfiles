@@ -1,15 +1,15 @@
 { ... }:
 {
   imports = [
-    ../modules/platform/macos.nix
+    ../modules/macos
   ];
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
   home-manager.users.sly = {
     imports = [
-      ../modules/common/home.nix
-      ../modules/keyboard/macos.nix
+      ../modules/home.nix
+      ../modules/macos/keyboard.nix
     ];
     home.username = "sly";
     home.homeDirectory = "/Users/sly";
