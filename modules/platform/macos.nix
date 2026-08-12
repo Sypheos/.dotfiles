@@ -18,17 +18,11 @@
   system.stateVersion = 6;
 
   environment.systemPackages = with pkgs; [
-    zsh
-    oh-my-zsh
-    starship
-    fzf
     vim
     curl
     git
     ripgrep
     jq
-    kitty
-    zoxide
     tmux
     kubectl
     k9s
@@ -47,7 +41,6 @@
     proton-pass-cli
     go
     golangci-lint
-    rbenv
     python3
     atkinson-hyperlegible
   ];
@@ -78,7 +71,10 @@
     onActivation.autoUpdate = true;
     onActivation.upgrade = true;
     enableZshIntegration = true;
-    taps = [ { name = "FelixKratz/formulae"; trusted = true; } ];
+    taps = [
+      { name = "FelixKratz/formulae"; trusted = true; }
+      { name = "nikitabobko/tap"; trusted = true; }
+    ];
     brews = [ "mas" "opencode" "borders" "pipx" ];
     casks = [
       "nikitabobko/tap/aerospace"

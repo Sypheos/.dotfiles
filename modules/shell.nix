@@ -10,6 +10,10 @@
     envExtra = ''
       [[ -r "$HOME/.zshenv.local" ]] && source "$HOME/.zshenv.local"
     '';
+    oh-my-zsh = {
+      enable = true;
+      plugins = [ "git" "sudo" ];
+    };
   };
 
   home.file.".zshenv.example".source = ../shell/zshenv.example;
