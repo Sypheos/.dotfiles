@@ -7,5 +7,6 @@
     go
     golangci-lint
     python3
+    pipx
   ];
 }

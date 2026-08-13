@@ -65,8 +65,13 @@ The work profile stores only `pass://` references in its generated dotenv file.
 During activation, nix-darwin runs its generated `brew bundle` command as `sly`
 through `pass-cli run --env-file`. The resolved token exists only in Homebrew's
 process environment, and all Upfluence formulae, including custom Thrift, remain
-managed by the private tap. The root work wrapper also repairs Proton Pass CLI
-session ownership if an earlier privileged invocation created root-owned files.
+managed by the private tap. Homebrew sanitizes git's environment, so the private
+tap clone cannot rely on env vars; instead `modules/work/git.nix` manages
+`~/.gitconfig` with a `credential.https://github.com.helper` that resolves the
+GitHub PAT from Proton Pass on demand, plus a URL-scoped `insteadOf` that keeps
+`https://github.com/upfluence/` on HTTPS while other GitHub traffic still uses
+SSH. The root work wrapper repairs Proton Pass CLI session ownership if an
+earlier privileged invocation created root-owned files.
 
 On macOS, this runs nix-darwin. Log out/in once so input device and window
 manager permissions can be granted:
