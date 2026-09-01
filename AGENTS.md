@@ -25,6 +25,10 @@ This repository is the source of truth for portable workstation configuration.
 - Ctrl is reserved for the focused application.
 - Terminal control sequences must remain native. Do not translate Ctrl chords
   in Kitty, Terminal, iTerm2, WezTerm, SSH sessions, or TTYs.
+- Keyboard bindings are defined by physical key position, never by layout
+  characters. Kitty mappings are written with the Dvorak letters their
+  physical keys produce, and KDE shortcuts are configured while Dvorak is
+  active.
 - Shared bindings must have equivalent macOS and KDE behavior; platform-specific
   differences belong in platform modules, not in the shared contract.
 - Never import `modules/work/` into a personal host profile.

@@ -30,10 +30,13 @@
     taps = [
       { name = "FelixKratz/formulae"; trusted = true; }
       { name = "nikitabobko/tap"; trusted = true; }
+      { name = "mediosz/tap"; trusted = true; }
     ];
-    brews = [ "mas" "opencode" "borders" ];
+    brews = [ "mas" "opencode" "borders" "wallpaper" ];
     casks = [
       "nikitabobko/tap/aerospace"
+      "mediosz/tap/swipeaerospace"
+      "vorssaint"
       "karabiner-elements"
       "zen"
       "slack"

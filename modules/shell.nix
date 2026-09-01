@@ -23,6 +23,5 @@
     starship
     fzf
     zoxide
-    rbenv
   ];
 }

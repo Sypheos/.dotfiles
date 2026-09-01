@@ -49,9 +49,14 @@ in
     "uds-gateway"
     "tcurl"
     "thrift"
+
+    "rbenv"
+    "ruby-build"
   ];
 
-  system.activationScripts.homebrew.text = lib.mkForce ''
+  # The private tap's credential helper is installed by Home Manager.
+  system.activationScripts.homebrew.text = lib.mkForce "";
+  system.activationScripts.postActivation.text = lib.mkAfter ''
     echo >&2 "Homebrew bundle..."
     if [ -f "${config.homebrew.prefix}/bin/brew" ]; then
       /usr/bin/sudo \

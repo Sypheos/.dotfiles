@@ -10,6 +10,8 @@
     imports = [
       ../modules/home.nix
       ../modules/macos/keyboard.nix
+      ../modules/macos/vorssaint.nix
+      ../modules/macos/wallpaper.nix
     ];
     home.username = "sly";
     home.homeDirectory = "/Users/sly";
