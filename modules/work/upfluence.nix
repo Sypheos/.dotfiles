@@ -49,6 +49,7 @@ in
     "uds-gateway"
     "tcurl"
     "thrift"
+    "edsctl"
 
     "rbenv"
     "ruby-build"

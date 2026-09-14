@@ -16,13 +16,24 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Caps Lock is Escape when tapped and Hyper when held",
+            "description": "Caps Lock is Backspace when tapped and Hyper when held",
             "manipulators": [
               {
                 "type": "basic",
                 "from": { "key_code": "caps_lock", "modifiers": { "optional": ["any"] } },
-                "to_if_alone": [{ "key_code": "escape" }],
+                "to_if_alone": [{ "key_code": "delete_or_backspace" }],
                 "to": [{ "key_code": "left_control", "modifiers": ["left_command", "left_option", "left_shift"] }]
+              }
+            ]
+          },
+          {
+            "description": "Backspace is Escape when tapped and Caps Lock when held",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": { "key_code": "delete_or_backspace" },
+                "to_if_alone": [{ "key_code": "escape" }],
+                "to_if_held_down": [{ "key_code": "caps_lock" }]
               }
             ]
           },

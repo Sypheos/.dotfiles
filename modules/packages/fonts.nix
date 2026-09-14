@@ -7,5 +7,5 @@
     nerd-fonts.fira-mono
   ];
 
-  fonts.fontconfig.enable = pkgs.stdenv.isLinux;
+  fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
 }

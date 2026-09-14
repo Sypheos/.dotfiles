@@ -19,7 +19,8 @@ This repository is the source of truth for portable workstation configuration.
 ## Invariants
 
 - Normalize the physical bottom row to `Ctrl | Super | Alt` on both platforms.
-- Caps Lock is Escape when tapped and Hyper when held.
+- Caps Lock is Backspace when tapped and Hyper when held; Backspace is
+  Escape when tapped and Caps Lock when held.
 - Super is reserved for system, application switching, and workspaces.
 - Alt is reserved for window management.
 - Ctrl is reserved for the focused application.

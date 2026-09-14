@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, nixpkgs-opencode, ... }:
 {
   home.packages = with pkgs; [
     vim
@@ -8,5 +8,6 @@
     jq
     tmux
     proton-pass-cli
+    nixpkgs-opencode.legacyPackages.${stdenv.hostPlatform.system}.opencode
   ];
 }

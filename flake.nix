@@ -3,13 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-opencode.url = "github:NixOS/nixpkgs/d91a239ca0118ff10ee22ba54f48929c38ab8114";
     nix-darwin.url = "github:nix-darwin/nix-darwin/master";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }:
+  outputs = inputs@{ self, nix-darwin, nixpkgs, nixpkgs-opencode, home-manager }:
     let
       inherit (nixpkgs) lib;
 
@@ -54,8 +55,8 @@
         bootstrap = pkgs.writeShellApplication {
           name = "dotfiles-bootstrap";
           runtimeInputs = with pkgs; [ coreutils ]
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux [ kmod systemd ];
-          text = if pkgs.stdenv.isLinux then ''
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ kmod systemd ];
+          text = if pkgs.stdenv.hostPlatform.isLinux then ''
             set -euo pipefail
             rule=/etc/udev/rules.d/99-kanata-uinput.rules
             printf '%s\n' 'KERNEL=="uinput", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"' | sudo tee "$rule" >/dev/null
@@ -73,19 +74,19 @@
     in {
       darwinConfigurations.macos-personal = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
-        specialArgs = { inherit self home-manager; };
+        specialArgs = { inherit self home-manager nixpkgs-opencode; };
         modules = [ ./hosts/macos-personal.nix ];
       };
 
       darwinConfigurations.macos-work = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
-        specialArgs = { inherit self home-manager; };
+        specialArgs = { inherit self home-manager nixpkgs-opencode; };
         modules = [ ./hosts/macos-work.nix ];
       };
 
       homeConfigurations."sly@arch-kde" = home-manager.lib.homeManagerConfiguration {
         pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
-        extraSpecialArgs = { inherit self; };
+        extraSpecialArgs = { inherit self nixpkgs-opencode; };
         modules = [ ./hosts/arch-kde.nix ];
       };
 

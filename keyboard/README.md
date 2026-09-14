@@ -11,8 +11,9 @@ Ctrl | Super | Alt | Space | Alt | Super | Ctrl
 ```
 
 On Apple keyboards, Karabiner swaps the physical Option and Command keys to
-achieve this layout. Caps Lock is Escape when tapped and Hyper
-(`Ctrl+Super+Alt+Shift`) when held.
+achieve this layout. Caps Lock is Backspace when tapped and Hyper
+(`Ctrl+Super+Alt+Shift`) when held. The physical Backspace key becomes
+Escape when tapped and Caps Lock when held.
 
 ## Typing layout
 
@@ -54,7 +55,8 @@ agent; leave its in-app launch-at-login toggle off.
 First-run onboarding must use the visual picker, never the Windows bundle.
 These features stay off, pinned by activation defaults:
 
-- Super key: Karabiner owns Caps Lock (Esc tap / Hyper hold)
+- Super key: Karabiner owns Caps Lock (Backspace tap / Hyper hold) and
+  Backspace (Escape tap / Caps Lock hold)
 - Window Layout, Maximize, Quit on close: AeroSpace owns window management
 - Focus follows mouse: AeroSpace owns focus
 - Homebrew manager: nix-darwin owns Homebrew; GUI installs are removed by

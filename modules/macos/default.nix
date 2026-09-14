@@ -1,6 +1,8 @@
-{ pkgs, lib, self, home-manager, ... }:
+{ pkgs, lib, self, home-manager, nixpkgs-opencode, ... }:
 {
   imports = [ home-manager.darwinModules.home-manager ./apps.nix ];
+
+  home-manager.extraSpecialArgs = { inherit nixpkgs-opencode; };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -32,11 +34,10 @@
       { name = "nikitabobko/tap"; trusted = true; }
       { name = "mediosz/tap"; trusted = true; }
     ];
-    brews = [ "mas" "opencode" "borders" "wallpaper" ];
+    brews = [ "mas" "borders" "wallpaper" ];
     casks = [
       "nikitabobko/tap/aerospace"
       "mediosz/tap/swipeaerospace"
-      "vorssaint"
       "karabiner-elements"
       "zen"
       "slack"
