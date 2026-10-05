@@ -12,6 +12,10 @@ enable-normalization-flatten-containers = false
 enable-normalization-opposite-orientation-for-nested-containers = false
 automatically-unhide-macos-hidden-apps = false
 
+[[on-window-detected]]
+if.app-id = 'net.kovidgoyal.kitty'
+run = 'layout tiling'
+
 [gaps]
 inner.horizontal = 6
 inner.vertical = 6
@@ -54,7 +58,6 @@ cmd-shift-6 = 'move-node-to-workspace 6'
 cmd-shift-7 = 'move-node-to-workspace 7'
 cmd-shift-8 = 'move-node-to-workspace 8'
 cmd-shift-9 = 'move-node-to-workspace 9'
-cmd-ctrl-alt-shift-enter = 'exec-and-forget open -a Kitty'
 
 [mode.resize.binding]
 h = 'resize width -50'
