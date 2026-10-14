@@ -1,30 +1,42 @@
 { pkgs, config, ... }:
 let
+  kittyTheme = ../../terminal/kitty/manta.conf;
   manta = pkgs.runCommand "manta-wallpaper.png"
     {
       nativeBuildInputs = [ pkgs.imagemagick ];
     } ''
-    # Curated Manta accents; randomization only ever draws from these.
-    accents=( 57C7FF 5AF7B0 C792EA F0719B )
+    # Build a horizontal Manta-inspired light spectrum with a solid banner
+    # along the top that fades into the background over roughly a quarter of
+    # the image height. Use the six main accent colors from Kitty's Manta theme.
+    theme_colors=()
+    for name in color1 color3 color2 color6 color4 color5; do
+      color="$(awk -v name="$name" '$1 == name { print $2; exit }' ${kittyTheme})"
+      theme_colors+=( "$color" )
+    done
 
-    # Pick three accent colors per build (i0 and i1 are always distinct).
-    i0=$(( RANDOM % 4 ))
-    i1=$(( (i0 + 1 + RANDOM % 3) % 4 ))
-    i2=$(( (i1 + 1 + RANDOM % 3) % 4 ))
-    c0="''${accents[i0]}"
-    c1="''${accents[i1]}"
-    c2="''${accents[i2]}"
+    gradient_args=()
+    for ((i = 0; i < ''${#theme_colors[@]} - 1; i++)); do
+      gradient_args+=(
+        -size 605x500
+        -define gradient:direction=East
+        "gradient:''${theme_colors[i]}-''${theme_colors[i + 1]}"
+      )
+    done
 
-    # Glow opacity between ~45% and ~70%.
-    a0=$(( 115 + RANDOM % 64 ))
-    a1=$(( 115 + RANDOM % 64 ))
-    a2=$(( 115 + RANDOM % 64 ))
+    spectrum="$TMPDIR/manta-spectrum.png"
+    magick \
+      "''${gradient_args[@]}" \
+      +append -resize 3024x500! \
+      \( -size 1x56 xc:white \
+         -size 1x444 -define gradient:direction=South gradient:white-black \
+         -append -resize 3024x500! \) \
+      -compose CopyOpacity -composite \
+      -channel A -evaluate Multiply 0.70 +channel \
+      -blur 0x24 "$spectrum"
 
     magick -size 3024x1964 \
       -define gradient:direction=North gradient:"#2A3B6B-#0E1226" \
-      \( -size 1600x1400 radial-gradient:"#$c0$(printf '%02X' $a0)"-none \) -gravity NorthWest -composite \
-      \( -size 1600x1400 radial-gradient:"#$c1$(printf '%02X' $a1)"-none \) -gravity SouthEast -composite \
-      \( -size 1600x1400 radial-gradient:"#$c2$(printf '%02X' $a2)"-none \) -gravity NorthEast -composite \
+      "$spectrum" -gravity North -compose Screen -composite \
       -blur 0x40 -attenuate 0.10 +noise Gaussian -attenuate 0.10 \
       -depth 16 -strip PNG64:$out
   '';
