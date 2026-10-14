@@ -34,6 +34,7 @@ in
 
   environment.systemPackages = with pkgs; [
     (wrapHelm kubernetes-helm { plugins = helmPlugins; })
+    postgresql.pg_config
   ];
 
   homebrew.taps = [
@@ -50,6 +51,9 @@ in
     "tcurl"
     "thrift"
     "edsctl"
+
+    "tbuild"
+    "thrift-ls"
 
     "rbenv"
     "ruby-build"
