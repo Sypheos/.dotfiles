@@ -45,9 +45,9 @@
 
         switchArch = pkgs.writeShellApplication {
           name = "dotfiles-switch-arch";
-          runtimeInputs = with pkgs; [ nix ];
+          runtimeInputs = with pkgs; [ nix coreutils ];
           text = ''
-            exec nix run ${home-manager} -- switch --flake ${self}#sly@arch-kde "$@"
+            exec nix run ${home-manager} -- switch -b "backup.$(date +%Y%m%d%H%M%S)" --flake ${self}#sly@arch-kde "$@"
           '';
         };
 

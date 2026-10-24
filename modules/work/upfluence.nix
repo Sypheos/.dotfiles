@@ -42,18 +42,18 @@ in
   ];
 
   homebrew.brews = [
-    "okta-go-mod"
-    "uds-psql"
-    "uds-cqlsh"
-    "aws-connector"
-    "uchart"
-    "uds-gateway"
-    "tcurl"
-    "thrift"
-    "edsctl"
+    "upfluence/private-tap/okta-go-mod"
+    "upfluence/private-tap/uds-psql"
+    "upfluence/private-tap/uds-cqlsh"
+    "upfluence/private-tap/aws-connector"
+    "upfluence/private-tap/uchart"
+    "upfluence/private-tap/uds-gateway"
+    "upfluence/private-tap/tcurl"
+    "upfluence/private-tap/thrift"
+    "upfluence/private-tap/edsctl"
 
-    "tbuild"
-    "thrift-ls"
+    "upfluence/private-tap/tbuild"
+    "upfluence/private-tap/thrift-ls"
   ];
 
   # The private tap's credential helper is installed by Home Manager.

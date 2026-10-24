@@ -1,4 +1,4 @@
-{ config, lib, self, home-manager, ... }:
+{ config, lib, pkgs, self, home-manager, ... }:
 {
   imports = [
     home-manager.darwinModules.home-manager
@@ -16,6 +16,9 @@
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  home-manager.backupCommand = "${pkgs.writeShellScript "hm-backup" ''
+    mv "$1" "$1.backup.$(date +%Y%m%d%H%M%S)"
+  ''}";
   home-manager.extraSpecialArgs = { inherit self; };
   home-manager.users.sly = {
     imports = [
@@ -42,7 +45,12 @@
       { name = "nikitabobko/tap"; trusted = true; }
       { name = "anomalyco/tap"; trusted = true; }
     ];
-    brews = [ "mas" "borders" "wallpaper" "opencode-v2" ];
+    brews = [
+      "mas"
+      "FelixKratz/formulae/borders"
+      "wallpaper"
+      "anomalyco/tap/opencode-v2"
+    ];
     casks = [
       "nikitabobko/tap/aerospace"
       "karabiner-elements"

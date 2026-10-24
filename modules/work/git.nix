@@ -13,18 +13,9 @@ let
   '';
 in
 {
-  programs.git = {
-    enable = true;
-    settings = {
-      user = {
-        name = "Sylvain Prost";
-        email = "sylvain.prost@upfluence.com";
-      };
-      url = {
-        "git@github.com:".insteadOf = "https://github.com/";
-        "https://github.com/upfluence/homebrew-private-tap".insteadOf = "https://github.com/upfluence/homebrew-private-tap";
-      };
-      credential."https://github.com".helper = "${gitCredentialHelper}";
-    };
+  programs.git.settings = {
+    user.email = "sylvain.prost@upfluence.com";
+
+    credential."https://github.com".helper = "${gitCredentialHelper}";
   };
 }

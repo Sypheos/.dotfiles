@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./git.nix
     ./shell.nix
     ./ssh.nix
     ./packages/unfree.nix

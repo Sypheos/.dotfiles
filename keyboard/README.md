@@ -120,9 +120,9 @@ Kanata must have permission to read the keyboard device. If the service cannot
 open `/dev/input`, install the package's supplied udev rule or add the user to
 the group that owns the input device, then restart the user service.
 
-Home Manager backs up neither existing files nor KDE global shortcuts. Resolve
-existing file conflicts before activation, and import `kde-shortcuts.md` through
-System Settings because Plasma owns the authoritative shortcut database.
+Home Manager automatically backs up pre-existing conflicting files with a
+`.backup.<timestamp>` suffix during activation, and imports `kde-shortcuts.md`
+through System Settings because Plasma owns the authoritative shortcut database.
 
 The scripts in `keyboard/install/` remain compatibility helpers for machines
 not using this flake. They are not used by the Nix deployment.
