@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, config, osConfig, ... }:
 let
   kittyTheme = ../../terminal/kitty/manta.conf;
   manta = pkgs.runCommand "manta-wallpaper.png"
@@ -45,15 +45,15 @@ in
   # Wallpaper is applied once per login in the user's GUI session. The image
   # itself is generated at build time from the Manta palette used by Kitty,
   # so changing the colorscheme means editing this module, not a binary asset.
-  home.file.".config/wallpapers/manta.png".source = manta;
+  xdg.configFile."wallpapers/manta.png".source = manta;
 
   launchd.agents.dotfiles-wallpaper = {
     enable = true;
     config = {
       ProgramArguments = [
-        "/opt/homebrew/bin/wallpaper"
+        "${osConfig.homebrew.prefix}/bin/wallpaper"
         "set"
-        "${config.home.homeDirectory}/.config/wallpapers/manta.png"
+        "${config.xdg.configHome}/wallpapers/manta.png"
         "--screen"
         "all"
         "--scale"

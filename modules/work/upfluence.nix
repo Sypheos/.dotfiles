@@ -54,9 +54,6 @@ in
 
     "tbuild"
     "thrift-ls"
-
-    "rbenv"
-    "ruby-build"
   ];
 
   # The private tap's credential helper is installed by Home Manager.

@@ -45,27 +45,6 @@ The macOS compatibility layer translates common `Ctrl` application commands to
 `Ctrl+R`, and other shell control sequences remain native. In terminals,
 copy/paste is `Ctrl+Shift+C` and `Ctrl+Shift+V`.
 
-## Vorssaint menu bar utility
-
-Vorssaint covers what the keyboard and window layers do not: clipboard
-history, volume mixer, system monitor, screenshots, media tools, and similar.
-It is installed as a Homebrew cask and started at login by a launchd user
-agent; leave its in-app launch-at-login toggle off.
-
-First-run onboarding must use the visual picker, never the Windows bundle.
-These features stay off, pinned by activation defaults:
-
-- Super key: Karabiner owns Caps Lock (Backspace tap / Hyper hold) and
-  Backspace (Escape tap / Caps Lock hold)
-- Window Layout, Maximize, Quit on close: AeroSpace owns window management
-- Focus follows mouse: AeroSpace owns focus
-- Homebrew manager: nix-darwin owns Homebrew; GUI installs are removed by
-  `cleanup = zap`
-- App switcher and middle click: disabled by choice
-- App updates: redundant with Homebrew autoUpdate
-
-Grant only the permissions for features that are enabled.
-
 ## Core bindings
 
 Letters below denote physical QWERTY positions, so the cluster in the first
@@ -121,9 +100,7 @@ root-owned files.
 
 On macOS, this runs nix-darwin. The activation enables and selects the Dvorak
 input source without touching other sources. Log out/in once so input device
-and window manager permissions can be granted. On first launch, SwipeAeroSpace
-prompts for Accessibility permission in System Settings, which it needs to
-capture trackpad swipes; it is started at login by a launchd user agent:
+and window manager permissions can be granted:
 
 ```sh
 nix run ~/.dotfiles#switch-personal

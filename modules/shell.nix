@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   programs.zsh = {
     enable = true;
@@ -10,18 +10,39 @@
     envExtra = ''
       [[ -r "$HOME/.zshenv.local" ]] && source "$HOME/.zshenv.local"
     '';
+    shellAliases = {
+      ll = "ls -l";
+      la = "ls -a";
+      lla = "ls -la";
+      cd = "z";
+    };
     oh-my-zsh = {
       enable = true;
       plugins = [ "git" "sudo" ];
     };
   };
 
-  home.file.".zshenv.example".source = ../shell/zshenv.example;
+  programs.kitty = {
+    enable = true;
+    shellIntegration.enableZshIntegration = true;
+    extraConfig = builtins.readFile ../terminal/kitty/kitty.conf;
+  };
+  xdg.configFile."kitty/manta.conf".source = ../terminal/kitty/manta.conf;
 
-  home.packages = with pkgs; [
-    kitty
-    starship
-    fzf
-    zoxide
-  ];
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  home.file.".zshenv.example".source = ../shell/zshenv.example;
 }

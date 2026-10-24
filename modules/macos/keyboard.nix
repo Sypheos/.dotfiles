@@ -1,19 +1,7 @@
 { lib, ... }:
 {
-  home.file.".config/karabiner/karabiner.json".source = ../../keyboard/macos/karabiner.json;
+  xdg.configFile."karabiner/karabiner.json".source = ../../keyboard/macos/karabiner.json;
   home.file.".aerospace.toml".source = ../../keyboard/macos/aerospace.toml;
-
-  # SwipeAeroSpace translates three-finger trackpad swipes into AeroSpace
-  # workspace changes. Start it at login; leave its in-app launch-at-login
-  # toggle off since launchd already owns it. Quitting from the menu bar is
-  # still possible, so no KeepAlive.
-  launchd.agents.swipeaerospace = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "/usr/bin/open" "-ga" "SwipeAeroSpace" ];
-      RunAtLoad = true;
-    };
-  };
 
   # Keep the Dvorak input source enabled and selected. Idempotent and
   # additive: existing input sources are never removed or reordered.

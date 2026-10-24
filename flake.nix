@@ -14,7 +14,7 @@
       inherit (nixpkgs) lib;
 
       forSystem = system: let
-        pkgs = import nixpkgs { inherit system; config.allowUnfree = true; };
+        pkgs = nixpkgs.legacyPackages.${system};
       in {
         switchPersonal = pkgs.writeShellApplication {
           name = "dotfiles-switch-personal";
@@ -84,7 +84,7 @@
       };
 
       homeConfigurations."sly@arch-kde" = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs { system = "x86_64-linux"; config.allowUnfree = true; };
+        pkgs = nixpkgs.legacyPackages."x86_64-linux";
         extraSpecialArgs = { inherit self; };
         modules = [ ./hosts/arch-kde.nix ];
       };

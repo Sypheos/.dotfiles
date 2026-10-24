@@ -1,4 +1,3 @@
 # Copy this file to ~/.zshenv.local and replace the placeholders.
 # Keep credentials out of the dotfiles repository.
-export HOMEBREW_GITHUB_API_TOKEN="pass://Upfluence/GHPAT/API Key"
-export GITHUB_TOKEN="pass://Upfluence/GHPAT/API Key"
+# export GITHUB_TOKEN="pass://Vault/Item/Field"
