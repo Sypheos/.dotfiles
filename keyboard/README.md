@@ -1,6 +1,6 @@
 # Unified keyboard layout
 
-This directory is the source of truth for the macOS and KDE keyboard setup.
+This directory is the source of truth for the macOS and NixOS (Umbriel + Noctalia) keyboard setup.
 
 ## Physical layout
 
@@ -17,9 +17,10 @@ Escape when tapped and Caps Lock when held.
 
 ## Typing layout
 
-The alphanumeric layout is Dvorak on both platforms. All shortcut bindings
-are defined by physical key position (QWERTY reference positions), never by
-the characters the active layout produces:
+The primary alphanumeric layout is Dvorak on both platforms, with standard US
+QWERTY also configured on NixOS (`layout = "us,us"`, `variant = "dvorak,"`).
+All shortcut bindings are defined by physical key position (QWERTY reference
+positions), never by the characters the active layout produces:
 
 - Karabiner and AeroSpace match hardware key codes, so the macOS configs keep
   QWERTY key names and are unaffected by the input source.
@@ -27,8 +28,9 @@ the characters the active layout produces:
   physical-key mapping, so `kitty.conf` writes each binding with the Dvorak
   letter its physical key produces (comments in the file note the physical
   key).
-- KDE records shortcuts with the letters of the active layout, so configure
-  them while Dvorak is active, as described in `linux/kde-shortcuts.md`.
+- Umbriel checks all configured layouts for a printable ASCII symbol on the
+  same physical key, so `linux/umbriel.toml` keeps physical QWERTY key names
+  and matches by physical position whether Dvorak or QWERTY is active.
 
 Terminal control sequences remain native: `Ctrl+C`, `Ctrl+Z`, `Ctrl+R`, and
 other shell chords are physical and are never translated.
@@ -54,7 +56,9 @@ columns stays put regardless of the typing layout.
 | --- | --- |
 | Application switcher | `Super+Tab` |
 | Launcher | `Super+Space` |
+| Switch keyboard layout (Dvorak / QWERTY) | `Super+Shift+Space` |
 | Workspace 1-9 | `Super+1` through `Super+9` |
+| Move window to workspace 1-9 | `Super+Shift+1` through `Super+Shift+9` |
 | Previous/next workspace | `Super+H` / `Super+L` |
 | Previous/next workspace (trackpad) | Three-finger swipe right / left |
 | Focus window | `Alt+H/J/K/L` |
@@ -62,6 +66,7 @@ columns stays put regardless of the typing layout.
 | Resize mode | `Alt+R`, then `H/J/K/L` |
 | Fullscreen | `Alt+F` |
 | Close window | `Alt+Q` |
+| Toggle layout | `Alt+/` |
 | Copy/paste/cut | `Ctrl+C/V/X` |
 | Undo/redo | `Ctrl+Z` / `Ctrl+Shift+Z` |
 | Next/previous tab | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
@@ -75,7 +80,7 @@ explicitly:
 ```sh
 nix run ~/.dotfiles#switch-personal
 nix run ~/.dotfiles#switch-work
-nix run ~/.dotfiles#switch-arch
+nix run ~/.dotfiles#switch-nixos
 ```
 
 Run the work switch as root:
@@ -106,23 +111,16 @@ and window manager permissions can be granted:
 nix run ~/.dotfiles#switch-personal
 ```
 
-On Arch Linux, bootstrap input permissions once, then apply Home Manager:
+On NixOS (`AuroraLinux`), `nixos-rebuild` configures the system Kanata service
+(`services.kanata`), `uinput` permissions, Dvorak XKB layout, Noctalia Greeter,
+Umbriel compositor, and Noctalia Shell declaratively:
 
 ```sh
-nix run ~/.dotfiles#bootstrap
-nix run ~/.dotfiles#switch-arch
+nix run ~/.dotfiles#switch-nixos
 ```
 
-Then, in System Settings, set the keyboard layout to English (Dvorak) before
-importing the global shortcuts.
-
-Kanata must have permission to read the keyboard device. If the service cannot
-open `/dev/input`, install the package's supplied udev rule or add the user to
-the group that owns the input device, then restart the user service.
-
 Home Manager automatically backs up pre-existing conflicting files with a
-`.backup.<timestamp>` suffix during activation, and imports `kde-shortcuts.md`
-through System Settings because Plasma owns the authoritative shortcut database.
+`.backup.<timestamp>` suffix during activation.
 
 The scripts in `keyboard/install/` remain compatibility helpers for machines
 not using this flake. They are not used by the Nix deployment.

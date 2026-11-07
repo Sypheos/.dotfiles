@@ -43,30 +43,14 @@
           '';
         };
 
-        switchArch = pkgs.writeShellApplication {
-          name = "dotfiles-switch-arch";
-          runtimeInputs = with pkgs; [ nix coreutils ];
+        switchNixos = pkgs.writeShellApplication {
+          name = "dotfiles-switch-nixos";
+          runtimeInputs = with pkgs; [ nixos-rebuild ];
           text = ''
-            exec nix run ${home-manager} -- switch -b "backup.$(date +%Y%m%d%H%M%S)" --flake ${self}#sly@arch-kde "$@"
-          '';
-        };
-
-        bootstrap = pkgs.writeShellApplication {
-          name = "dotfiles-bootstrap";
-          runtimeInputs = with pkgs; [ coreutils ]
-            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ kmod systemd ];
-          text = if pkgs.stdenv.hostPlatform.isLinux then ''
-            set -euo pipefail
-            rule=/etc/udev/rules.d/99-kanata-uinput.rules
-            printf '%s\n' 'KERNEL=="uinput", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"' | sudo tee "$rule" >/dev/null
-            sudo usermod -aG input "$USER"
-            sudo modprobe uinput
-            sudo udevadm control --reload-rules
-            sudo udevadm trigger --subsystem-match=misc
-            printf '%s\n' 'Kanata permissions installed. Log out and in once, then run: nix run .#switch-arch'
-          '' else ''
-            printf '%s\n' 'The Linux input bootstrap is only available on Linux.' >&2
-            exit 1
+            if [[ $(id -u) -ne 0 ]]; then
+              exec sudo nixos-rebuild switch --flake ${self}#AuroraLinux "$@"
+            fi
+            exec nixos-rebuild switch --flake ${self}#AuroraLinux "$@"
           '';
         };
       };
@@ -83,10 +67,13 @@
         modules = [ ./hosts/macos-work.nix ];
       };
 
-      homeConfigurations."sly@arch-kde" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages."x86_64-linux";
-        extraSpecialArgs = { inherit self; };
-        modules = [ ./hosts/arch-kde.nix ];
+      nixosConfigurations = rec {
+        AuroraLinux = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit self home-manager; };
+          modules = [ ./hosts/nixos-personal.nix ];
+        };
+        nixos-personal = AuroraLinux;
       };
 
       apps."aarch64-darwin" = let
@@ -107,15 +94,10 @@
       apps."x86_64-linux" = let
         sys = forSystem "x86_64-linux";
       in {
-        switch-arch = {
+        switch-nixos = {
           type = "app";
-          program = lib.getExe sys.switchArch;
-          meta.description = "Rebuild the Arch Linux home profile with Home Manager";
-        };
-        bootstrap = {
-          type = "app";
-          program = lib.getExe sys.bootstrap;
-          meta.description = "Install Linux input permissions for Kanata";
+          program = lib.getExe sys.switchNixos;
+          meta.description = "Rebuild the NixOS workstation profile (AuroraLinux)";
         };
       };
 

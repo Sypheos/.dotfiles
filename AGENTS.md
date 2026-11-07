@@ -6,10 +6,12 @@ This repository is the source of truth for portable workstation configuration.
 
 - `flake.nix` exposes platform-specific deployments and commands.
 - `hosts/` contains explicit personal, work, and platform machine profiles.
-- `modules/` contains reusable Home Manager and nix-darwin modules. Shared
-  Home Manager modules live at its root (`home.nix`, `shell.nix`, `packages/`).
+- `modules/` contains reusable Home Manager, NixOS, and nix-darwin modules.
+  Shared Home Manager modules live at its root (`home.nix`, `shell.nix`,
+  `wallpaper.nix`, `packages/`).
 - `modules/macos/` contains macOS-specific nix-darwin and Home Manager modules.
-- `modules/linux/` contains Linux-specific Home Manager modules.
+- `modules/linux/` contains NixOS and Linux-specific Home Manager modules
+  (Noctalia Shell, Umbriel compositor, Noctalia Greeter, Kanata).
 - `modules/work/` contains opt-in employer-specific tooling and private taps.
 - `keyboard/` contains the human-readable shortcut contract and native config
   files consumed by those modules.
@@ -28,10 +30,11 @@ This repository is the source of truth for portable workstation configuration.
   in Kitty, Terminal, iTerm2, WezTerm, SSH sessions, or TTYs.
 - Keyboard bindings are defined by physical key position, never by layout
   characters. Kitty mappings are written with the Dvorak letters their
-  physical keys produce, and KDE shortcuts are configured while Dvorak is
-  active.
-- Shared bindings must have equivalent macOS and KDE behavior; platform-specific
-  differences belong in platform modules, not in the shared contract.
+  physical keys produce, while Karabiner, AeroSpace, and Umbriel (configured
+  with both Dvorak and US QWERTY layouts) use physical QWERTY key names.
+- Shared bindings must have equivalent macOS and Linux (Umbriel + Noctalia)
+  behavior; platform-specific differences belong in platform modules, not in
+  the shared contract.
 - Never import `modules/work/` into a personal host profile.
 
 ## Change Rules
@@ -67,7 +70,7 @@ Build without activating:
 ```sh
 nix build .#darwinConfigurations.macos-personal.system
 nix build .#darwinConfigurations.macos-work.system
-nix build .#homeConfigurations."sly@arch-kde".activationPackage
+nix build .#nixosConfigurations.AuroraLinux.config.system.build.toplevel
 ```
 
 Never run an activation command as validation. Review the diff first and test
