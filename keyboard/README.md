@@ -1,4 +1,4 @@
-# Unified keyboard layout
+    # Unified keyboard layout
 
 This directory is the source of truth for the macOS and NixOS (Umbriel + Noctalia) keyboard setup.
 
@@ -11,9 +11,10 @@ Ctrl | Super | Alt | Space | Alt | Super | Ctrl
 ```
 
 On Apple keyboards, Karabiner swaps the physical Option and Command keys to
-achieve this layout. Caps Lock is Backspace when tapped and Hyper
-(`Ctrl+Super+Alt+Shift`) when held. The physical Backspace key becomes
-Escape when tapped and Caps Lock when held.
+achieve this layout. On macOS, Caps Lock is Backspace when tapped and Hyper
+(`Ctrl+Super+Alt+Shift`) when held, and the physical Backspace key becomes
+Escape when tapped and Caps Lock when held. Linux has no physical key
+remapping: Caps Lock and Backspace behave normally.
 
 ## Typing layout
 
@@ -111,12 +112,19 @@ and window manager permissions can be granted:
 nix run ~/.dotfiles#switch-personal
 ```
 
-On NixOS (`AuroraLinux`), `nixos-rebuild` configures the system Kanata service
-(`services.kanata`), `uinput` permissions, Dvorak XKB layout, Noctalia Greeter,
-Umbriel compositor, and Noctalia Shell declaratively:
+On NixOS (`AuroraLinux`), `nixos-rebuild` configures Dvorak and US QWERTY XKB
+layouts, Noctalia Greeter, Umbriel compositor, and Noctalia Shell
+declaratively:
 
 ```sh
 nix run ~/.dotfiles#switch-nixos
+```
+
+To preview the entire NixOS + Noctalia desktop in a temporary QEMU VM before
+installing or activating (logs in as `sly` with password `sly`):
+
+```sh
+nix run ~/.dotfiles#test-vm
 ```
 
 Home Manager automatically backs up pre-existing conflicting files with a

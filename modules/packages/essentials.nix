@@ -6,6 +6,7 @@
     ripgrep
     jq
     tmux
+    fastfetch
     proton-pass-cli
   ];
 }

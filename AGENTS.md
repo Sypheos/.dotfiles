@@ -8,10 +8,10 @@ This repository is the source of truth for portable workstation configuration.
 - `hosts/` contains explicit personal, work, and platform machine profiles.
 - `modules/` contains reusable Home Manager, NixOS, and nix-darwin modules.
   Shared Home Manager modules live at its root (`home.nix`, `shell.nix`,
-  `wallpaper.nix`, `packages/`).
+  `packages/`).
 - `modules/macos/` contains macOS-specific nix-darwin and Home Manager modules.
 - `modules/linux/` contains NixOS and Linux-specific Home Manager modules
-  (Noctalia Shell, Umbriel compositor, Noctalia Greeter, Kanata).
+  (Noctalia Shell, Umbriel compositor, Noctalia Greeter).
 - `modules/work/` contains opt-in employer-specific tooling and private taps.
 - `keyboard/` contains the human-readable shortcut contract and native config
   files consumed by those modules.
@@ -21,8 +21,9 @@ This repository is the source of truth for portable workstation configuration.
 ## Invariants
 
 - Normalize the physical bottom row to `Ctrl | Super | Alt` on both platforms.
-- Caps Lock is Backspace when tapped and Hyper when held; Backspace is
-  Escape when tapped and Caps Lock when held.
+- On macOS, Caps Lock is Backspace when tapped and Hyper when held; Backspace
+  is Escape when tapped and Caps Lock when held. Linux has no physical key
+  remapping.
 - Super is reserved for system, application switching, and workspaces.
 - Alt is reserved for window management.
 - Ctrl is reserved for the focused application.

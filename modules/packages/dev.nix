@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   allowedUnfreePackages = [ "goland" ];
 
@@ -11,5 +11,8 @@
     golangci-lint
     python3
     pipx
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    # macOS installs opencode v2 via the anomalyco Homebrew tap instead.
+    opencode
   ];
 }

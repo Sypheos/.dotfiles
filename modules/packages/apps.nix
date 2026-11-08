@@ -15,5 +15,6 @@
     proton-vpn
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     discord
+    opencode-desktop
   ];
 }

@@ -1,7 +1,4 @@
 { config, lib, pkgs, self, home-manager, ... }:
-let
-  inherit (import ../wallpaper.nix { inherit pkgs; }) manta;
-in
 {
   imports = [
     home-manager.nixosModules.home-manager
@@ -23,7 +20,6 @@ in
       "wheel"
       "networkmanager"
       "input"
-      "uinput"
       "video"
       "audio"
       "docker"
@@ -68,36 +64,10 @@ in
         numlock = true;
       };
       appearance = {
+        scheme = "Noctalia";
         theme_mode = "dark";
         font_family = "Atkinson Hyperlegible Next";
-        wallpaper = {
-          path = "${manta}";
-          fill_mode = "crop";
-        };
       };
-    };
-  };
-
-  # Unified physical keyboard layer: Caps tap = Backspace, hold = Hyper;
-  # Backspace tap = Escape, hold = Caps Lock.
-  services.kanata = {
-    enable = true;
-    keyboards.default = {
-      extraDefCfg = "process-unmapped-keys yes";
-      config = ''
-        (defsrc
-          caps bspc lctl lmet lalt ralt rmet rctl
-        )
-
-        (defalias
-          cap  (tap-hold 200 200 bspc (multi lctl lmet lalt lsft))
-          bspc (tap-hold 200 200 esc caps)
-        )
-
-        (deflayer base
-          @cap @bspc lctl lmet lalt ralt rmet rctl
-        )
-      '';
     };
   };
 
@@ -120,6 +90,45 @@ in
   security.pam.services.greetd.enableGnomeKeyring = true;
 
   virtualisation.docker.enable = true;
+
+  virtualisation.vmVariant = {
+    virtualisation = {
+      memorySize = 4096;
+      cores = 4;
+      resolution = {
+        x = 1920;
+        y = 1080;
+      };
+      qemu.options = [
+        "-vga none"
+        "-device virtio-vga-gl,xres=1920,yres=1080"
+        "-display gtk,gl=on,zoom-to-fit=on"
+      ];
+    };
+    users.users.sly.initialPassword = "sly";
+    services.xserver.xkb = {
+      layout = lib.mkForce "us,us";
+      variant = lib.mkForce ",dvorak";
+    };
+    services.displayManager.noctalia-greeter.settings = {
+      output = {
+        width = 1920;
+        height = 1080;
+      };
+      keyboard = {
+        layout = lib.mkForce "us,us";
+        variant = lib.mkForce ",dvorak";
+      };
+    };
+    home-manager.users.sly.xdg.configFile."umbriel/config.toml".source = lib.mkForce (
+      pkgs.writeText "umbriel-vm-config.toml" (
+        builtins.replaceStrings
+          [ ''variant = "dvorak,"'' ]
+          [ ''variant = ",dvorak"'' ]
+          (builtins.readFile ../../keyboard/linux/umbriel.toml)
+      )
+    );
+  };
 
   environment.systemPackages = with pkgs; [
     bibata-cursors
