@@ -51,6 +51,7 @@
       wallpaper = {
         enabled = true;
         fill_mode = "crop";
+        default.path = "${../hulkenberg.jpg}";
       };
 
       dock = {

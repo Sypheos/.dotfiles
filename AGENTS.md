@@ -11,7 +11,7 @@ This repository is the source of truth for portable workstation configuration.
   `packages/`).
 - `modules/macos/` contains macOS-specific nix-darwin and Home Manager modules.
 - `modules/linux/` contains NixOS and Linux-specific Home Manager modules
-  (Noctalia Shell, Umbriel compositor, Noctalia Greeter).
+  (Noctalia Shell, Umbriel compositor, Noctalia Greeter, Steam/Heroic gaming).
 - `modules/work/` contains opt-in employer-specific tooling and private taps.
 - `keyboard/` contains the human-readable shortcut contract and native config
   files consumed by those modules.
