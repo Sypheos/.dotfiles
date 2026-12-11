@@ -1,7 +1,7 @@
 # Umbriel Wayland compositor configuration.
 #
-# Both English (Dvorak) and standard English (US QWERTY) are configured
-# (`layout = "us,us"`, `variant = "dvorak,"`). Because Umbriel checks all
+# Both standard English (US QWERTY, default) and English (Dvorak) are configured
+# (`layout = "us,us"`, `variant = ",dvorak"`). Because Umbriel checks all
 # configured layouts for a printable ASCII symbol on the same physical key,
 # bindings written with physical QWERTY symbols match by physical key position
 # under both Dvorak and QWERTY.
@@ -31,7 +31,7 @@ saturation = 1.1
 
 [input.keyboard]
 layout = "us,us"
-variant = "dvorak,"
+variant = ",dvorak"
 numlock_toggle = true
 
 [input.cursor]
