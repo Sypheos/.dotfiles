@@ -60,7 +60,7 @@
       cursor.size = 24;
       keyboard = {
         layout = "us,us";
-        variant = "dvorak,";
+        variant = ",dvorak";
         options = "grp:win_space_toggle";
         numlock = true;
       };
@@ -74,7 +74,7 @@
 
   services.xserver.xkb = {
     layout = "us,us";
-    variant = "dvorak,";
+    variant = ",dvorak";
   };
   console.useXkbConfig = true;
 
@@ -107,28 +107,12 @@
       ];
     };
     users.users.sly.initialPassword = "sly";
-    services.xserver.xkb = {
-      layout = lib.mkForce "us,us";
-      variant = lib.mkForce ",dvorak";
-    };
     services.displayManager.noctalia-greeter.settings = {
       output = {
         width = 1920;
         height = 1080;
       };
-      keyboard = {
-        layout = lib.mkForce "us,us";
-        variant = lib.mkForce ",dvorak";
-      };
     };
-    home-manager.users.sly.xdg.configFile."umbriel/config.toml".source = lib.mkForce (
-      pkgs.writeText "umbriel-vm-config.toml" (
-        builtins.replaceStrings
-          [ ''variant = "dvorak,"'' ]
-          [ ''variant = ",dvorak"'' ]
-          (builtins.readFile ../../keyboard/linux/umbriel.toml)
-      )
-    );
   };
 
   environment.systemPackages = with pkgs; [

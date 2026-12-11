@@ -18,8 +18,8 @@ remapping: Caps Lock and Backspace behave normally.
 
 ## Typing layout
 
-The primary alphanumeric layout is Dvorak on both platforms, with standard US
-QWERTY also configured on NixOS (`layout = "us,us"`, `variant = "dvorak,"`).
+The primary alphanumeric layout is Dvorak on both platforms, with US QWERTY
+the default and Dvorak also configured on NixOS (`layout = "us,us"`, `variant = ",dvorak"`).
 All shortcut bindings are defined by physical key position (QWERTY reference
 positions), never by the characters the active layout produces:
 
