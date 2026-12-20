@@ -23,7 +23,6 @@
   home-manager.users.sly = {
     imports = [
       ../home.nix
-      ./keyboard.nix
       ./wallpaper.nix
     ];
     home.homeDirectory = "/Users/sly";

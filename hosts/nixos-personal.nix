@@ -39,7 +39,6 @@
       systemd-boot.enable = true;
       efi = {
         canTouchEfiVariables = true;
-        efiSysMountPoint = "/boot/efi";
       };
     };
   };
@@ -54,16 +53,17 @@
     keyboard.zsa.enable = true;
   };
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/a3c513f5-7f52-4a82-bce5-ae5216cc8391";
-    fsType = "ext4";
-  };
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/9e2e2308-2054-4a2e-9c29-42a054124b5c";
+      fsType = "ext4";
+    };
 
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-uuid/94D3-907A";
-    fsType = "vfat";
-    options = [ "fmask=0077" "dmask=0077" ];
-  };
+   fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/3CEF-3BA6";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+
 
   fileSystems."/run/media/sly/Games" = {
     device = "/dev/disk/by-uuid/1f7bad18-981f-4865-8273-b5477cdb2514";

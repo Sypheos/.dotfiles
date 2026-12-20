@@ -64,6 +64,7 @@
           "obsidian"
           "discord"
           "spotify"
+          "zen-beta"
         ];
       };
     };

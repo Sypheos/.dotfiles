@@ -13,29 +13,25 @@ This repository is the source of truth for portable workstation configuration.
 - `modules/linux/` contains NixOS and Linux-specific Home Manager modules
   (Noctalia Shell, Umbriel compositor, Noctalia Greeter, Steam/Heroic gaming).
 - `modules/work/` contains opt-in employer-specific tooling and private taps.
-- `keyboard/` contains the human-readable shortcut contract and native config
-  files consumed by those modules.
+- Umbriel's compositor config and keybinds live in `modules/linux/umbriel.toml`;
+  no keyboard configuration is managed on macOS.
 - `shell/` contains portable Zsh startup files and safe credential examples.
 - `terminal/` contains terminal emulator configuration.
 
 ## Invariants
 
-- Normalize the physical bottom row to `Ctrl | Super | Alt` on both platforms.
-- On macOS, Caps Lock is Backspace when tapped and Hyper when held; Backspace
-  is Escape when tapped and Caps Lock when held. Linux has no physical key
-  remapping.
+- macOS keyboard hardware, input sources, and window-management bindings are
+  not overridden by this repository; only Linux (Umbriel) bindings are managed.
 - Super is reserved for system, application switching, and workspaces.
 - Alt is reserved for window management.
 - Ctrl is reserved for the focused application.
 - Terminal control sequences must remain native. Do not translate Ctrl chords
   in Kitty, Terminal, iTerm2, WezTerm, SSH sessions, or TTYs.
-- Keyboard bindings are defined by physical key position, never by layout
-  characters. Kitty mappings are written with the Dvorak letters their
-  physical keys produce, while Karabiner, AeroSpace, and Umbriel (configured
-  with both Dvorak and US QWERTY layouts) use physical QWERTY key names.
-- Shared bindings must have equivalent macOS and Linux (Umbriel + Noctalia)
-  behavior; platform-specific differences belong in platform modules, not in
-  the shared contract.
+- Umbriel bindings are defined by physical key position, never by layout
+  characters: the compositor is configured with both Dvorak and US QWERTY
+  layouts and matches printable ASCII symbols on the same physical key.
+  Kitty mappings are written with the Dvorak letters their physical keys
+  produce.
 - Never import `modules/work/` into a personal host profile.
 
 ## Change Rules
@@ -53,7 +49,7 @@ This repository is the source of truth for portable workstation configuration.
   `pass://` references in a generated dotenv file and resolve them around
   `brew bundle` with `pass-cli run --env-file`; never put resolved credentials
   in Nix expressions or `builtins.getEnv`.
-- Update `keyboard/README.md` whenever a shortcut or installation step changes.
+- Update `modules/linux/umbriel.toml` when Umbriel keybinds or output settings change.
 - Use ASCII unless a file already requires other characters.
 
 ## Validation
@@ -61,8 +57,7 @@ This repository is the source of truth for portable workstation configuration.
 Run from this directory:
 
 ```sh
-jq empty keyboard/macos/karabiner.json
-bash -n keyboard/install/*.sh
+umbriel config validate -c modules/linux/umbriel.toml
 nix flake check --all-systems
 ```
 
@@ -75,4 +70,4 @@ nix build .#nixosConfigurations.AuroraLinux.config.system.build.toplevel
 ```
 
 Never run an activation command as validation. Review the diff first and test
-keyboard changes interactively on each target platform.
+Umbriel keybinds interactively on the target machine.

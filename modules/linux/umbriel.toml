@@ -1,0 +1,163 @@
+# Umbriel Wayland compositor configuration.
+#
+# Both standard English (US QWERTY, default) and English (Dvorak) are configured
+# (`layout = "us,us"`, `variant = ",dvorak"`). Because Umbriel checks all
+# configured layouts for a printable ASCII symbol on the same physical key,
+# bindings written with physical QWERTY symbols match by physical key position
+# under both Dvorak and QWERTY.
+
+[include.optional]
+files = [
+  "/home/sly/.config/umbriel/noctalia.toml",
+]
+
+[general]
+autostart = ["noctalia"]
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+
+[output.DP-3]
+scale = 1.25
+hdr = "on"
+vrr = "fullscreen"
+workspaces = 4
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+[input.keyboard]
+layout = "us,us"
+variant = ",dvorak"
+numlock_toggle = true
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+
+[layout]
+mode = "scrolling"
+gap = 6
+extent_presets = [0.25, 0.5, 1.0]
+
+[[workspace]]
+index = 1
+layout.mode = "scrolling"
+
+[[workspace]]
+index = 2
+layout.mode = "dwindle"
+
+[[workspace]]
+index = 3
+layout.mode = "master"
+
+[[workspace]]
+index = 4
+layout.mode = "stacking"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[colors.border]
+focused = "#f2201fFF" # kitty color9 (bright red)
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "kitty"
+hide_when_empty = true
+
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#f2201fFF"
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
+[keybinds]
+"Alt+F" = { action = "window-toggle-fullscreen", repeat = false } # Physical Alt+F
+"Alt+Shift+F" = { action = "window-toggle-floating", repeat = false } # Physical Alt+Shift+F
+"Alt+Q" = { action = "window-close", repeat = false } # Physical Alt+Q
+
+# Window navigation: Tab cycles in layout order, H/T/C/N move left/down/up/right
+"Alt+Tab" = "window-focus-next"
+"Alt+H" = "window-focus-left" # Dvorak h (physical J)
+"Alt+T" = "window-focus-down" # Dvorak t (physical K)
+"Alt+C" = "window-focus-up" # Dvorak c (physical I)
+"Alt+N" = "window-focus-right" # Dvorak n (physical L)
+
+# Window movement: H/T/C/N move the focused window left/down/up/right
+"Alt+Shift+H" = "window-move-left"
+"Alt+Shift+T" = "window-move-down"
+"Alt+Shift+C" = "window-move-up"
+"Alt+Shift+N" = "window-move-right"
+
+# Window extents: H/C step back, N/T step forward through the presets
+"Alt+Ctrl+H" = "window-cycle-primary-extent-back"
+"Alt+Ctrl+N" = "window-cycle-primary-extent"
+"Alt+Ctrl+C" = "window-cycle-secondary-extent-back"
+"Alt+Ctrl+T" = "window-cycle-secondary-extent"
+
+# System keys: launcher, terminal, and the workspace overview
+"XF86Search" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"F12" = { action = "scratchpad-toggle terminal", repeat = false }
+"F3" = { action = "overview-open", repeat = false }
+"XF86Launch5" = { action = "overview-open", repeat = false }
+"Super+Up" = { action = "overview-open", repeat = false }
+
+# Workspaces: 1-4 jump to a position, H/T step back, C/N step forward
+"Super+1" = "workspace-switch --index 1"
+"Super+2" = "workspace-switch --index 2"
+"Super+3" = "workspace-switch --index 3"
+"Super+4" = "workspace-switch --index 4"
+"Super+H" = "workspace-previous"
+"Super+T" = "workspace-previous"
+"Super+C" = "workspace-next"
+"Super+N" = "workspace-next"
+
+# Move the focused window to a workspace and follow it
+"Super+Shift+1" = "window-move-to-workspace --index 1"
+"Super+Shift+2" = "window-move-to-workspace --index 2"
+"Super+Shift+3" = "window-move-to-workspace --index 3"
+"Super+Shift+4" = "window-move-to-workspace --index 4"

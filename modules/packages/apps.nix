@@ -11,6 +11,7 @@
   home.packages = with pkgs; [
     spotify
     obsidian
+    luciole
     proton-pass
     proton-vpn
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [

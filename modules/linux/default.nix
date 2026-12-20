@@ -113,6 +113,14 @@
         height = 1080;
       };
     };
+    home-manager.users.sly.xdg.configFile."umbriel/config.toml".source = lib.mkForce (
+      pkgs.writeText "umbriel-vm-config.toml" (
+        builtins.replaceStrings
+          [ "[output.DP-3]\nscale = 1.25\nhdr = \"on\"\nvrr = \"fullscreen\"\nworkspaces = 4" ]
+          [ "[output.Virtual-1]\nmode = \"1920x1080@60\"\nworkspaces = 4" ]
+          (builtins.readFile ./umbriel.toml)
+      )
+    );
   };
 
   environment.systemPackages = with pkgs; [
@@ -136,7 +144,7 @@
   home-manager.users.sly = {
     imports = [
       ../home.nix
-      ./keyboard.nix
+      ./umbriel.nix
       ./noctalia.nix
     ];
     home.homeDirectory = "/home/sly";
