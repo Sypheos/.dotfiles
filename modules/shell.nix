@@ -9,6 +9,14 @@
     loginExtra = builtins.readFile ../shell/zprofile;
     envExtra = ''
       [[ -r "$HOME/.zshenv.local" ]] && source "$HOME/.zshenv.local"
+
+      # pass-cli's default Linux kernel keyring backend fails with
+      # NoStorageAccess on NixOS desktop sessions (nixpkgs#497155).
+      # Prefer GNOME Keyring's D-Bus Secret Service when a session bus exists;
+      # headless/SSH sessions keep the kernel-keyring default.
+      if [[ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+        export PROTON_PASS_LINUX_KEYRING=dbus
+      fi
     '';
     shellAliases = {
       ll = "ls -l";
