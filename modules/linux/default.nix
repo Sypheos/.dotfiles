@@ -5,7 +5,15 @@
     ./game.nix
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    # Albedo is a flake input, so its own nixConfig is not applied here.
+    extra-substituters = [ "https://albedo.cachix.org" "https://tg.cachix.org" ];
+    extra-trusted-public-keys = [
+      "albedo.cachix.org-1:IS9j0mxv++EvWfedcgFRTQFBUBL+H/ahWy0LzK67qJ0="
+      "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
+    ];
+  };
   nixpkgs.config.allowUnfreePredicate = pkg:
     lib.elem (lib.getName pkg) config.home-manager.users.sly.allowedUnfreePackages;
 
@@ -85,7 +93,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
@@ -126,6 +133,8 @@
   environment.systemPackages = with pkgs; [
     bibata-cursors
     wl-clipboard
+    # pw-jack lets JACK apps opt in without a global LD_LIBRARY_PATH.
+    pipewire.jack
   ];
 
   environment.sessionVariables = {

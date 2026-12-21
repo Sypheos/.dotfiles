@@ -7,6 +7,9 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    albedo.url = "git+https://tangled.org/okami.mom/albedo";
+    albedo.inputs.nixpkgs.follows = "nixpkgs";
+    albedo.inputs.home-manager.follows = "home-manager";
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";

@@ -4,7 +4,15 @@
     home-manager.darwinModules.home-manager
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    # Albedo is a flake input, so its own nixConfig is not applied here.
+    extra-substituters = [ "https://albedo.cachix.org" "https://tg.cachix.org" ];
+    extra-trusted-public-keys = [
+      "albedo.cachix.org-1:IS9j0mxv++EvWfedcgFRTQFBUBL+H/ahWy0LzK67qJ0="
+      "tg.cachix.org-1:e2ux5xNOJcVN2s4iA0+Q1Ptc50scVTx63EDRr8S6B+Q="
+    ];
+  };
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfreePredicate = pkg:
     lib.elem (lib.getName pkg) config.home-manager.users.sly.allowedUnfreePackages;

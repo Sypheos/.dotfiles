@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.zsh = {
     enable = true;
@@ -23,6 +23,11 @@
       la = "ls -a";
       lla = "ls -la";
       cd = "z";
+      update = "nix flake update ~/.dotfiles";
+      rebuild =
+        if pkgs.stdenv.hostPlatform.isDarwin
+        then "nix run ~/.dotfiles#switch-personal"
+        else "nix run ~/.dotfiles#switch-nixos";
     };
     oh-my-zsh = {
       enable = true;
@@ -49,6 +54,12 @@
 
   programs.zoxide = {
     enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
     enableZshIntegration = true;
   };
 
