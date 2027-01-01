@@ -24,6 +24,7 @@ scale = 1.25
 hdr = "on"
 vrr = "fullscreen"
 workspaces = 4
+sdr_white = 400
 
 [appearance.blur]
 enabled = true
@@ -145,6 +146,14 @@ action = "overview-open"
 "F3" = { action = "overview-open", repeat = false }
 "XF86Launch5" = { action = "overview-open", repeat = false }
 "Super+Up" = { action = "overview-open", repeat = false }
+
+# Media keys: routed through Noctalia IPC for OSDs, active-player selection, and lock-screen use
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
 
 # Workspaces: 1-4 jump to a position, H/T step back, C/N step forward
 "Super+1" = "workspace-switch --index 1"

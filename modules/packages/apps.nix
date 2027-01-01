@@ -13,7 +13,7 @@
     obsidian
     luciole
     proton-pass
-    proton-vpn
+    #proton-vpn
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     discord
     opencode-desktop

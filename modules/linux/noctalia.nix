@@ -21,6 +21,8 @@
 
       bar.default = {
         end = [
+          "sysmon-cpu"
+          "sysmon-ram"
           "media"
           "tray"
           "keyboard_layout"
@@ -34,6 +36,25 @@
           "control-center"
           "session"
         ];
+      };
+
+      widget = {
+        sysmon-cpu = {
+          type = "sysmon";
+          stat = "cpu_usage";
+          visualization = "graph";
+          actions.left = "panel-toggle yahya637/process-monitor:panel";
+        };
+        sysmon-ram = {
+          type = "sysmon";
+          stat = "ram_used";
+          visualization = "gauge";
+          actions.left = "panel-toggle yahya637/process-monitor:panel";
+        };
+      };
+
+      plugins = {
+        enabled = [ "yahya637/process-monitor" ];
       };
 
       theme = {
