@@ -19,11 +19,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798777404,
-        "narHash": "sha256-B5vDVZVEoPKkIN8UY+9sGLin/B5eJgFLhq8MmP5VgW4=",
+        "lastModified": 1798889618,
+        "narHash": "sha256-Gxc1rJ0dE/DW1tzJrzvaF2qb96j6/v3i5yhGW8VRfB0=",
         "ref": "refs/heads/main",
-        "rev": "1c199e9a0380be82ed8905da0a514e8f5f6bc7f1",
-        "revCount": 5402,
+        "rev": "b771aed4c467fddead09ff98aee81890e7fdeaf2",
+        "revCount": 5480,
         "type": "git",
         "url": "https://tangled.org/okami.mom/albedo"
       },
@@ -95,11 +95,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1770585520,
-        "narHash": "sha256-yBz9Ozd5Wb56i3e3cHZ8WcbzCQ9RlVaiW18qDYA/AzA=",
+        "lastModified": 1797206615,
+        "narHash": "sha256-9YiamQtv8Fy+1CRtN7hVOm0/cZCfFMU0BNJvswCHv9g=",
         "owner": "nix-community",
         "repo": "gomod2nix",
-        "rev": "1201ddd1279c35497754f016ef33d5e060f3da8d",
+        "rev": "6df2d275f3b204b528f41ae9679b30e08e183a70",
         "type": "github"
       },
       "original": {
@@ -115,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798734104,
-        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+        "lastModified": 1798866172,
+        "narHash": "sha256-YA3nXMeAvFSJS+EE3YsEqKlcpqaScnBhdDHcjNKgaKI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "rev": "ac63180fc2341417bb311f18ef021fe1ec2dcb9c",
         "type": "github"
       },
       "original": {
@@ -295,11 +295,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1798583734,
+        "narHash": "sha256-/fq1kkwCDiBaVTppsQ7Ql3ksjweIrF8PG2Phs+OlS7c=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "92832c14a6cf82a569141f2b3399acf114c16d33",
         "type": "github"
       },
       "original": {
@@ -343,11 +343,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798790159,
-        "narHash": "sha256-nw4cMk33SaaZe7dyF2A/kwyNP9iNGBRfdK/o9Lsjd4U=",
+        "lastModified": 1798861924,
+        "narHash": "sha256-w1gIUvc5D5YQo3QYP69pKs+/+3nK1AxAfZQ0Sr551pg=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "5010e32623de48a08797e7d3f2993af0e61970f3",
+        "rev": "efcdc764a9e0b6c92f973db90296523956a4fe35",
         "type": "github"
       },
       "original": {

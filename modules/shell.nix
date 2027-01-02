@@ -23,11 +23,11 @@
       la = "ls -a";
       lla = "ls -la";
       cd = "z";
-      update = "nix flake update /home/sly/.dotfiles";
+      update = "nix flake update --flake ~/.dotfiles";
       rebuild =
         if pkgs.stdenv.hostPlatform.isDarwin
-        then "nix run /home/sly/.dotfiles#switch-personal"
-        else "nix run /home/sly/.dotfiles#switch-nixos";
+        then "nix run ~/.dotfiles#switch-personal"
+        else "nix run ~/.dotfiles#switch-nixos";
     };
     oh-my-zsh = {
       enable = true;
