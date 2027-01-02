@@ -53,27 +53,21 @@
     keyboard.zsa.enable = true;
   };
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/9e2e2308-2054-4a2e-9c29-42a054124b5c";
+  fileSystems= {
+    "/" = {
+      device = "/dev/disk/by-uuid/9e2e2308-2054-4a2e-9c29-42a054124b5c";
       fsType = "ext4";
     };
-
-   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/3CEF-3BA6";
+    "/boot" = {
+      device = "/dev/disk/by-uuid/3CEF-3BA6";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
-
-
-  fileSystems."/run/media/sly/Games" = {
-    device = "/dev/disk/by-uuid/1f7bad18-981f-4865-8273-b5477cdb2514";
-    fsType = "btrfs";
-    options = [ "nofail" "users" ];
   };
 
   fileSystems."/run/media/sly/DATA" = {
     device = "/dev/disk/by-uuid/D6D4E829D4E80D95";
-    fsType = "ntfs3";
+    fsType = "ntfs";
     options = [ "nofail" "uid=1000" "gid=100" "umask=0022" ];
   };
 
